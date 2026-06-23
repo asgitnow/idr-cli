@@ -1,0 +1,5 @@
+# T-073 golden fixtures for bin/Idr.exe (Delphi 7)
+# format: hex_address tag
+0040244C TFMain_Destroy
+00402CE8 TFMain_miExitClick
+0046CB00 TFTypeInfo_bSaveClick

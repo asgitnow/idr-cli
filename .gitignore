@@ -1,0 +1,71 @@
+# =============================================================================
+# idr-cli 公开发布白名单
+# 除下列路径外，本地其它文件（legacy GUI、jinshi 分析、远程部署配置等）
+# 均保留在工作区，但不会进入 Git / GitHub。
+# =============================================================================
+
+# --- 默认忽略仓库内一切 ---
+*
+
+# --- 根目录 ---
+!/.gitignore
+!/LICENSE
+!/README.md
+!/syskb*.bin
+
+# --- modern/ 源码（不含 build/ 产物；由 prepare 脚本精确 add）---
+!/modern/
+!/modern/CMakeLists.txt
+!/modern/README.md
+!/modern/cmake/
+!/modern/cmake/**
+!/modern/include/
+!/modern/include/**
+!/modern/src/
+!/modern/src/**
+!/modern/tests/
+!/modern/tests/**
+
+# --- 公开文档（按需追加；jinshi_analysis、MIGRATION_PLAN 等不在此列）---
+!/docs/
+!/docs/CLI_COMMANDS.md
+!/docs/BENCHMARK.md
+!/docs/DISASM_REPLACEMENT.md
+!/docs/DIS_DLL.md
+!/docs/LINUX_PORT.md
+!/docs/WINDOWS_DEPLOY.md
+
+# --- 构建 / 打包脚本（不含 remote-windows、jinshi 等私有脚本）---
+!/scripts/
+!/scripts/ci-modern.sh
+!/scripts/ci-modern.ps1
+!/scripts/package-idr-cli.sh
+!/scripts/package-idr-cli.ps1
+!/scripts/build-idr-cli-windows.ps1
+!/scripts/idr-cli.ps1
+!/scripts/deploy-idr-cli-local.ps1
+!/scripts/prepare-idr-cli-publish.sh
+
+# --- CI ---
+!/.github/
+!/.github/**
+!/.github/workflows/
+!/.github/workflows/modern-ci.yml
+
+# --- 测试样本 PE（Delphi 7 版 Idr.exe，非私有业务程序）---
+!/bin/
+!/bin/.gitignore
+!/bin/Idr.exe
+
+# =============================================================================
+# 构建产物 / 本地临时（即使在白名单目录内也忽略）
+# =============================================================================
+*.~*
+*.ddp
+dist/
+scripts/remote-windows.env
+
+modern/build/
+modern/build-asan/
+modern/build-zydis/
+modern/build-win32/

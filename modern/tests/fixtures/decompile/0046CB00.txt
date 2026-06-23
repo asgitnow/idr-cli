@@ -1,0 +1,37 @@
+procedure TFTypeInfo_11011981.bSaveClick;
+begin
+//0046CB00
+sub_006B8B1C(...);
+sub_006C6CF4(...);
+sub_006C69BC(...);
+sub_006C698C(...);
+sub_006C698C(...);
+sub_006C6764(...);
+sub_006C6A70(...);
+sub_006C698C(...);
+if ( = ) then
+begin
+//0046CBEE
+sub_006C69D0(...);
+end
+if ( > ) then Continue;
+sub_006C6CF4(...);
+sub_006C69BC(...);
+sub_006C698C(...);
+sub_006C6764(...);
+sub_006C6BB8(...);
+sub_006C698C(...);
+if ( > ) then
+begin
+//0046CC91
+sub_006C6D80(...);
+sub_006C69BC(...);
+sub_006C698C(...);
+end
+sub_00538064(...);
+sub_005427E8(...);
+sub_0053DE34(...);
+sub_006C698C(...);
+sub_006C698C(...);
+sub_006C698C(...);
+end

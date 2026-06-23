@@ -1,0 +1,6 @@
+# export_lst golden (T-100 / 10b-3)
+# Captured from Win32/dis.dll export of bin/Idr.exe; Zydis backend should match
+# legacy LST text layout (padded mnem, no 0x prefix, tight commas).
+# Minor operand-size keyword differences (e.g. `dword ptr`) are acceptable.
+
+004016C0

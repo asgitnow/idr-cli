@@ -1,0 +1,45 @@
+destructor TFMain_11011981.Destroy;
+begin
+//0040244C
+sub_006C788D(...);
+sub_006B8B1C(...);
+if ( >= ) then
+begin
+//00402479
+if ( <> ) then
+begin
+//00402489
+if ( <> ) then
+begin
+//00402498
+end
+end
+sub_006C698C(...);
+sub_006C698C(...);
+sub_006C698C(...);
+sub_006C698C(...);
+sub_006C698C(...);
+sub_006C698C(...);
+sub_006C698C(...);
+sub_006C698C(...);
+sub_006C698C(...);
+sub_006C698C(...);
+if ( <> ) then
+begin
+//004025A7
+sub_004026E0(...);
+end
+if ( <> ) then
+begin
+//00402605
+sub_006DAAC8(...);
+end
+sub_004A20FC(...);
+sub_0040265C(...);
+end
+if ( > ) then
+begin
+//0040264E
+sub_006C7880(...);
+end
+end

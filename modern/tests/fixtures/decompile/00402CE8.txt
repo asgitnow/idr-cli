@@ -1,0 +1,5 @@
+procedure TFMain_11011981.miExitClick;
+begin
+//00402CE8
+sub_00619EB8(...);
+end

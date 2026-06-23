@@ -1,0 +1,14 @@
+//sub_004016C0;
+>004016C0    jmp         004016D2
+ 004016C2    bound       di,dword ptr [edx]
+ 004016C5    inc         ebx
+ 004016C6    sub         ebp,dword ptr [ebx]
+ 004016C8    dec         eax
+ 004016C9    dec         edi
+ 004016CA    dec         edi
+ 004016CB    dec         ebx
+ 004016CC    nop
+ 004016CD    jmp         00ADD76A
+ 004016D2    mov         eax,[006DC08B]
+ 004016D7    shl         eax,2
+ 004016DA    mov         [006DC08F],eax
