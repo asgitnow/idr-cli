@@ -1,7 +1,15 @@
 # IDR CLI 指令表
 
-> **用途**：记录所有可调用的 CLI 命令；每完成一项迁移任务，在此表追加对应指令。  
-> **调用方式**：对 AI 说「用 CLI 分析 xxx.exe」时，优先查本表。
+> **用途**：**AI Agent 与自动化脚本**调用 idr-cli 的权威参考。  
+> **调用约定**：Agent 执行 shell 命令前查本表；对用户说「用 CLI 分析 xxx.exe」时，优先使用 **Modern `idr-cli`** 一节。
+
+**设计原则**（面向 Agent）：
+
+| 流 | 内容 | Agent 用法 |
+|----|------|------------|
+| **stdout** | 成功时 JSON（`analyze` / `info`）或静默（`export`） | 解析 JSON 字段：`status`, `delphi_version`, `units`, `classes`, `forms` 等 |
+| **stderr** | `INFO:` 进度 · `ERROR:` 失败 | 日志与错误诊断，勿与 JSON 混读 |
+| **退出码** | `0` 成功 · 非零失败 | 脚本/Agent 分支判断 |
 
 **状态标记**：✅ 可用 · 🔄 开发中 · ⬜ 计划中 · 🗄 仅旧版（需 C++Builder 编译）
 

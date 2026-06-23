@@ -2,6 +2,33 @@
 
 **idr-cli** 是 [IDR (Interactive Delphi Reconstructor)](https://github.com/crypto2011/IDR) 的现代化命令行版本：纯 C++17、CMake 构建、无 VCL/GUI，可在 Windows / macOS / Linux 上分析 Delphi 2–XE4 编译的 PE 文件。
 
+## 设计目标：供 AI Agent 调用
+
+本工具**主要面向 AI Agent / 自动化脚本**，而不是交互式人工反编译：
+
+| 特性 | 说明 |
+|------|------|
+| **无 GUI** | 纯 CLI，适合 shell / CI / Agent 工具链 |
+| **stdout = JSON** | `analyze` / `info` 成功时输出结构化 JSON，便于 Agent 解析 |
+| **stderr = 日志** | 进度 `INFO:`、错误 `ERROR:`，与结果流分离 |
+| **子命令稳定** | `analyze` · `info` · `export` · `help`，参数见 [`docs/CLI_COMMANDS.md`](docs/CLI_COMMANDS.md) |
+| **可脚本化** | 指定 `--kb-dir`、`--out`、`--format`，一次调用完成分析或导出 |
+
+**Agent 典型流程**：
+
+```bash
+# 1. 快速探测 PE
+idr-cli info target.exe --quick --kb-dir .
+
+# 2. 全量分析，读 stdout JSON
+idr-cli analyze target.exe --version 7 --kb-dir .
+
+# 3. 导出反汇编 / IDA 脚本 / Delphi 骨架
+idr-cli export target.exe --format lst,idc --out ./out --kb-dir .
+```
+
+对 AI 说「分析这个 Delphi EXE」时，Agent 应优先查 [`docs/CLI_COMMANDS.md`](docs/CLI_COMMANDS.md) 中的参数与输出约定。
+
 ## 功能
 
 | 命令 | 说明 |
@@ -64,4 +91,14 @@ syskb*.bin       # Delphi 版本知识库（运行时必需）
 
 ## License
 
-See [LICENSE](LICENSE).
+本仓库根目录 [`LICENSE`](LICENSE) 为 **MIT License**，版权归属 **crypto (2006–2018)**——与 [原版 IDR 上游仓库](https://github.com/crypto2011/IDR) 相同。
+
+| 项 | 说明 |
+|----|------|
+| **许可类型** | MIT — 可自由使用、修改、分发（保留版权声明即可） |
+| **原作者** | [crypto2011/IDR](https://github.com/crypto2011/IDR) — Interactive Delphi Reconstructor（BCB/VCL GUI） |
+| **本仓库** | 在上游算法与知识库基础上移植的 **VCL-free CLI**（`modern/`）；不包含原版 GUI 源码 |
+| **知识库** | `syskb*.bin` 随 IDR 项目分发，与上游同源 |
+| **测试样本** | `bin/Idr.exe` 为 Delphi 7 版 IDR 自身 PE，用于回归测试（见 [`modern/tests/fixtures/README.md`](modern/tests/fixtures/README.md)） |
+
+本仓库为 idr-cli 独立发布；完整 GUI 源码与历史提交见上游 [crypto2011/IDR](https://github.com/crypto2011/IDR)。

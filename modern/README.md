@@ -2,8 +2,11 @@
 
 纯 C++17 重构版 IDR 核心，使用 **CMake** 构建，产物为 `idr-cli`（无 VCL、无 GUI）。
 
+**定位**：供 **AI Agent / CI / 脚本** 无头调用——stdout 输出 JSON，stderr 输出进度，详见 [`docs/CLI_COMMANDS.md`](../docs/CLI_COMMANDS.md)。
+
 > CLI 指令：[`docs/CLI_COMMANDS.md`](../docs/CLI_COMMANDS.md)  
-> 测试样本：[`tests/fixtures/README.md`](tests/fixtures/README.md)
+> 测试样本：[`tests/fixtures/README.md`](tests/fixtures/README.md)  
+> 原版 GUI 上游：[crypto2011/IDR](https://github.com/crypto2011/IDR)
 
 ---
 
