@@ -9,6 +9,10 @@ on:
         description: 'Also build macOS arm64 (may queue on public runners)'
         type: boolean
         default: false
+      release_tag:
+        description: 'Existing release tag to attach the macOS asset to (optional)'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -93,3 +97,14 @@ jobs:
         with:
           name: idr-cli-macos-arm64
           path: idr-cli-macos-arm64.tar.gz
+
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: idr-cli-macos-arm64.tar.gz
+
+      - name: Attach macOS asset to existing release
+        if: inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ inputs.release_tag }}" idr-cli-macos-arm64.tar.gz --clobber
