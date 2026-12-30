@@ -2,6 +2,14 @@
 
 **idr-cli** 是 [IDR (Interactive Delphi Reconstructor)](https://github.com/crypto2011/IDR) 的现代化命令行版本：纯 C++17、CMake 构建、无 VCL/GUI，可在 Windows / macOS / Linux 上分析 Delphi 2–XE4 编译的 PE 文件。
 
+## 预编译包（本 fork）
+
+上游 [`ajsb85/idr-cli`](https://github.com/ajsb85/idr-cli) 不提供预编译二进制，需自行 CMake 构建；本仓库 [`asgitnow/idr-cli`](https://github.com/asgitnow/idr-cli) 是提供**多平台预编译包**的 fork：
+
+- GitHub Actions（`.github/workflows/release.yml`）构建 `win-x64` / `win-x86` / `linux-x64` / `macos-arm64` 四个平台的 Release 包，内含 `idr-cli` 可执行文件、`syskb*.bin` 知识库、`docs/CLI_COMMANDS.md` 与 `LICENSE`。
+- 推送 `v*` 标签自动发布到 Releases；也可在 Actions 中手动触发 `workflow_dispatch` 生成制品。
+- 下载解压后直接运行 `idr-cli analyze <file> --kb-dir <解压目录>`，无需安装 CMake/Zydis。
+
 ## 设计目标：供 AI Agent 调用
 
 本工具**主要面向 AI Agent / 自动化脚本**，而不是交互式人工反编译：

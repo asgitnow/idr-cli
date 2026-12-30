@@ -1,0 +1,71 @@
+name: Multi-platform Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: win-x64
+            cmake_args: -A x64
+          - os: windows-latest
+            label: win-x86
+            cmake_args: -A Win32
+          - os: ubuntu-latest
+            label: linux-x64
+            cmake_args: ''
+          - os: macos-latest
+            label: macos-arm64
+            cmake_args: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure
+        run: cmake -S modern -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}
+
+      - name: Build
+        run: cmake --build build --config Release -j 4
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $dir = "dist/${{ matrix.label }}"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          Copy-Item "build/Release/idr-cli.exe" $dir
+          Copy-Item "syskb*.bin" $dir
+          Copy-Item "docs/CLI_COMMANDS.md","LICENSE" $dir
+          Compress-Archive -Path "$dir/*" -DestinationPath "idr-cli-${{ matrix.label }}.zip"
+
+      - name: Package (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          dir="dist/${{ matrix.label }}"
+          mkdir -p "$dir"
+          cp build/idr-cli "$dir/"
+          cp syskb*.bin "$dir/"
+          cp docs/CLI_COMMANDS.md LICENSE "$dir/"
+          tar -czf "idr-cli-${{ matrix.label }}.tar.gz" -C "$dir" .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: idr-cli-${{ matrix.label }}
+          path: idr-cli-${{ matrix.label }}.*
+
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: idr-cli-${{ matrix.label }}.*
