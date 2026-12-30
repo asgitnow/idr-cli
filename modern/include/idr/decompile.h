@@ -206,8 +206,8 @@ public:
     void updateBjlList();
     void bjlAnalyze();
     bool bjlGetIdx(int* idx, int from, int num);
-    bool bjlCheckPattern1(char* t, int from);
-    bool bjlCheckPattern2(char* t, int from);
+    bool bjlCheckPattern1(const char* t, int from);
+    bool bjlCheckPattern2(const char* t, int from);
     int bjlFindLabel(int address, int* no);
     void bjlSeqSetStateU(int* idx, int num);
     void bjlListSetUsed(int from, int num);

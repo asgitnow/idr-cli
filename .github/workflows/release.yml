@@ -4,6 +4,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      include_macos:
+        description: 'Also build macOS arm64 (may queue on public runners)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,9 +29,6 @@ jobs:
             cmake_args: -A Win32
           - os: ubuntu-latest
             label: linux-x64
-            cmake_args: ''
-          - os: macos-latest
-            label: macos-arm64
             cmake_args: ''
     steps:
       - uses: actions/checkout@v4
@@ -69,3 +71,25 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: idr-cli-${{ matrix.label }}.*
+
+  build-macos:
+    name: macos-arm64 (optional)
+    if: github.event_name == 'workflow_dispatch' && inputs.include_macos
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - run: cmake -S modern -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release -j 4
+      - run: |
+          dir="dist/macos-arm64"
+          mkdir -p "$dir"
+          cp build/idr-cli "$dir/"
+          cp syskb*.bin "$dir/"
+          cp docs/CLI_COMMANDS.md LICENSE "$dir/"
+          tar -czf "idr-cli-macos-arm64.tar.gz" -C "$dir" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: idr-cli-macos-arm64
+          path: idr-cli-macos-arm64.tar.gz

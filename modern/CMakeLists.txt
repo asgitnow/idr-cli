@@ -6,6 +6,9 @@ project(idr-modern
     LANGUAGES CXX
 )
 
+# idr_bridge 是 SHARED，静态库/依赖需带 -fPIC（Linux/macOS 链接）
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
 include(cmake/CompilerWarnings.cmake)
 idr_apply_default_compile_options()
 

@@ -453,7 +453,7 @@ bool DecompileEnv::bjlGetIdx(int* idx, int from, int num)
     }
     return true;
 }
-bool DecompileEnv::bjlCheckPattern1(char* t, int from)
+bool DecompileEnv::bjlCheckPattern1(const char* t, int from)
 {
     BjlEntry    *_bjl;
 
@@ -466,7 +466,7 @@ bool DecompileEnv::bjlCheckPattern1(char* t, int from)
     }
     return true;
 }
-bool DecompileEnv::bjlCheckPattern2(char* t, int from)
+bool DecompileEnv::bjlCheckPattern2(const char* t, int from)
 {
     int     _address = -1;
     BjlEntry    *_bjl;

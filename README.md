@@ -6,7 +6,7 @@
 
 上游 [`ajsb85/idr-cli`](https://github.com/ajsb85/idr-cli) 不提供预编译二进制，需自行 CMake 构建；本仓库 [`asgitnow/idr-cli`](https://github.com/asgitnow/idr-cli) 是提供**多平台预编译包**的 fork：
 
-- GitHub Actions（`.github/workflows/release.yml`）构建 `win-x64` / `win-x86` / `linux-x64` / `macos-arm64` 四个平台的 Release 包，内含 `idr-cli` 可执行文件、`syskb*.bin` 知识库、`docs/CLI_COMMANDS.md` 与 `LICENSE`。
+- GitHub Actions（`.github/workflows/release.yml`）构建 `win-x64` / `win-x86` / `linux-x64` 三个平台的 Release 包，内含 `idr-cli` 可执行文件、`syskb*.bin` 知识库、`docs/CLI_COMMANDS.md` 与 `LICENSE`；`macos-arm64` 可在手动触发时勾选 `include_macos` 另建（公共 runner 常排队）。
 - 推送 `v*` 标签自动发布到 Releases；也可在 Actions 中手动触发 `workflow_dispatch` 生成制品。
 - 下载解压后直接运行 `idr-cli analyze <file> --kb-dir <解压目录>`，无需安装 CMake/Zydis。
 
